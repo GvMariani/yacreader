@@ -5,14 +5,14 @@
 
 Summary:	Cross platform comic reader and library manager
 Name:	yacreader
-Version:	10.1.0.260703260
-Release:	2
+Version:	10.6.0
+Release:	1
 # The entire source code is GPLv3+ except for:
 # QsLog and folder_model (BSD) and pictureflow (MIT)
-License:	GPLv3+ and BSD and MIT
+License:	GPL-3.0-or-later and BSD and MIT
 Group:	Graphics
 Url:	https://www.yacreader.com
-Source0:	https://github.com/YACReader/yacreader/releases/download/%{version}/%{name}-%{version}.tar.gz
+Source0:	https://github.com/YACReader/yacreader/releases/download/%{version}/%{name}-%{version}-src.tar.xz
 Patch0:	yacreader-10.0.0-fix-systemd-unit-install-path.patch
 BuildRequires:		cmake >= 3.25
 BuildRequires:		make
@@ -68,14 +68,14 @@ files.
 #-----------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n yacreader-10.1.0
+%autosetup -p1 -n %{name}-%{version}
 
 
 
 %build
 %cmake	-DBUILD_TESTS=OFF \
-					-DBUILD_SERVER_STANDALONE=OFF \
-					-DDECOMPRESSION_BACKEND=unarr
+				-DBUILD_SERVER_STANDALONE=OFF \
+				-DDECOMPRESSION_BACKEND=unarr
 
 %make_build
 
